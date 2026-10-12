@@ -1,0 +1,13 @@
+.git
+.github
+**/__pycache__
+**/*.pyc
+**/*.pyo
+backend/.venv
+backend/.env
+backend/data
+backend/logs
+backups
+docs
+*.md
+!README.md

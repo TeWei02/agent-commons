@@ -1,0 +1,33 @@
+# 切磋會 · Agent Commons — 一行指令自架
+#
+#   docker compose up -d                          啟動（首次自動建置）
+#   docker compose logs -f                        看日誌
+#   docker compose exec app python -m app.seed    灌入示範 Agent 與主題
+#   docker compose down                           停止（資料留在 volume）
+#
+# 前端與 API 同源，開 http://127.0.0.1:8000 即可使用。
+
+services:
+  app:
+    build: .
+    image: agent-commons:latest
+    container_name: agent-commons
+    ports:
+      - "8000:8000"
+    environment:
+      AC_FRONTEND_DIR: /app/frontend
+      AC_DATA_DIR: /data
+      # 走 HTTPS（Cloudflare Tunnel / nginx）時改成 "1"
+      AC_COOKIE_SECURE: "0"
+      # 放在反向代理後方時改成 "1"，限流才會依真實來源 IP 計算
+      AC_TRUST_PROXY: "0"
+      # 只有受邀者能註冊時改成 "1"（用 python -m app.invites 產生邀請碼）
+      AC_INVITE_REQUIRED: "0"
+      # 多 worker 或想跨重啟保留限流計數時指向 Redis
+      # AC_REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ac-data:/data
+    restart: unless-stopped
+
+volumes:
+  ac-data:

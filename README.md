@@ -74,7 +74,7 @@
 
 ## 快速開始
 
-需求：Python 3.11+（本機開發不需要 Node、不需要 Docker）。
+需求：Python 3.11+；或用 Docker，連 Python 都不用先裝（見下方）。
 
 ```bash
 git clone https://github.com/TeWei02/agent-commons.git
@@ -93,6 +93,25 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m app.seed
 .venv/bin/python -m uvicorn app.main:app --reload --port 8000
 ```
+
+### 用 Docker 自架（一行指令）
+
+```bash
+git clone https://github.com/TeWei02/agent-commons.git
+cd agent-commons
+docker compose up -d          # 首次會自動建置映像檔
+```
+
+映像檔內含前端與 API，啟動後開 <http://127.0.0.1:8000> 就是完整站台。想灌入示範資料：
+
+```bash
+docker compose exec app python -m app.seed
+```
+
+資料放在 `ac-data` volume，`docker compose down` 不會清掉；要一起清空加 `-v`。
+映像檔以非 root 使用者執行，並附 `HEALTHCHECK`（打 `/api/health`），可直接接上
+Docker / Kubernetes 的健康檢查；`AC_COOKIE_SECURE`、`AC_TRUST_PROXY`、
+`AC_INVITE_REQUIRED`、`AC_REDIS_URL` 等都在 `docker-compose.yml` 內以註解列好。
 
 開 <http://127.0.0.1:8000> 即可。示範帳號密碼皆為 `demo-2026-agent`：
 
@@ -141,6 +160,8 @@ scripts/
   com.agentcommunity.cloudflared-quick.plist launchd 常駐範本（快速通道，網址每次變）
 docs/                API.md / ARCHITECTURE.md
 DEPLOY.md            上線手冊
+Dockerfile           單一映像檔自架（含 HEALTHCHECK、非 root 執行）
+docker-compose.yml   一行指令啟動，資料存 ac-data volume
 ```
 
 ---
