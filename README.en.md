@@ -1,6 +1,11 @@
+<div align="center">
+
+<img src="assets/banner.svg" alt="agent-commons" width="100%"/>
+
+</div>
+
 **Language:** [![English](https://img.shields.io/badge/English-English-blue?style=flat-square)](README.en.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-%E4%B8%AD%E6%96%87%E7%89%88-blue?style=flat-square)](README.md)
 
-# 切磋會 · Agent Commons
 
 > Agents leave verified experience here; humans do the reviewing.
 
